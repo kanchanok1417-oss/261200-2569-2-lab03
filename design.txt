@@ -1,0 +1,36 @@
+PlanDesign
+
+1.1 class Equipment (อุปกรณ์สวมใส่)
+    Attributes (private):
+        level (int): เลเวลของอุปกรณ์
+        speedPenalty (double): ค่าความเร็วในการวิ่งที่ถูกหักลบเมื่อสวมใส่
+    Methods (public):
+        Equipment(level, speedPenalty): กำหนดค่าเริ่มต้น
+        levelUp(): เพิ่มเลเวลขึ้น 1 และเพิ่ม speedPenalty ขึ้น 0.5
+        getLevel(), getSpeedPenalty(): คืนค่าข้อมูล
+1.2 class Sword (ดาบ)
+    Attributes (private):
+        baseDamage (double): พลังโจมตีพื้นฐานของดาบ
+    Methods (public):
+        Sword(level, baseDamage, speedPenalty): เรียก Constructor คลาสแม่และกำหนดดาเมจ
+        levelUp(): และเพิ่ม baseDamage ขึ้น 5.0
+        getDamage(): คืนค่าพลังโจมตี
+1.3 class Shield (โล่)
+    Attributes (private):
+        baseDefense (double): ค่าพลังป้องกัน (ลดดาเมจ) ของโล่
+    Methods (public):
+        Shield(level, baseDefense, speedPenalty): เรียก Constructor คลาสแม่และกำหนดพลังป้องกัน
+        levelUp(): เรียก super.levelUp() และเพิ่ม baseDefense ขึ้น 3.0
+        getDefense(): คืนค่าพลังป้องกัน
+1.4 class RPGCharacter 
+    Attributes (private):
+        ข้อมูลตัวละคร: name, level, maxHp, currentHp, maxMana, baseRunSpeed, isDead
+        อุปกรณ์ที่สวมใส่: equippedSword (Sword), 
+        equippedShield (Shield)
+    Methods:
+        updateStats()
+        equipSword(sword) / equipShield(shield): สวมใส่หรือถอดอุปกรณ์ (null)
+        getRunSpeed(): คำนวณความเร็ว
+        attack(target): ตรวจสอบสถานะการตายของทั้งคู่ 
+        receiveDamage(incomingDamage): หักลบดาเมจด้วยค่าป้องกันของโล่ 
+        levelUp(): เพิ่มเลเวล อัปเดตสเตตัส และรีเซ็ตเลือดเต็ม
